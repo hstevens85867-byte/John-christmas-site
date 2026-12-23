@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T7DKVVVW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas! | A Magical Holiday Page</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pine: '#16382b',
+                        'pine-dark': '#0f261d',
+                        cranberry: '#9e2a2b',
+                        'cranberry-dark': '#7c1e1f',
+                        gold: '#e0b354',
+                        'gold-light': '#f3d58d',
+                        cream: '#fdfaf6',
+                        'cream-dark': '#f2eadf'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #fdfaf6;
+            color: #16382b;
+            overflow-x: hidden;
+        }
+
+        /* Twinkling Christmas Lights Border at Top */
+        .lights-wire {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            width: 100%;
+            height: 28px;
+            overflow: hidden;
+            position: relative;
+            z-index: 40;
+            background: transparent;
+            pointer-events: none;
+        }
+        .lights-wire::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #0d2219;
+            z-index: 1;
+        }
+        .bulb {
+            width: 12px;
+            height: 18px;
+            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+            margin-top: 6px;
+            position: relative;
+            z-index: 2;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 3px;
+            width: 6px;
+            height: 4px;
+            background: #222;
+            border-radius: 1px;
+        }
+        .bulb-red {
+            background-color: #e63946;
+            box-shadow: 0 2px 12px 2px rgba(230, 57, 70, 0.8);
+            animation: twinkle 1.4s ease-in-out infinite alternate;
+        }
+        .bulb-gold {
+            background-color: #f4c430;
+            box-shadow: 0 2px 12px 2px rgba(244, 196, 48, 0.85);
+            animation: twinkle 1.8s ease-in-out infinite alternate;
+            animation-delay: 0.4s;
+        }
+        .bulb-green {
+            background-color: #2ecc71;
+            box-shadow: 0 2px 12px 2px rgba(46, 204, 113, 0.8);
+            animation: twinkle 1.6s ease-in-out infinite alternate;
+            animation-delay: 0.8s;
+        }
+        .bulb-white {
+            background-color: #fff8e7;
+            box-shadow: 0 2px 12px 2px rgba(255, 248, 231, 0.9);
+            animation: twinkle 1.2s ease-in-out infinite alternate;
+            animation-delay: 0.2s;
+        }
+
+        @keys twinkle {
+            0% { opacity: 0.55; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.06); }
+        }
+
+        .memory-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+        .memory-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 30px -10px rgba(22, 56, 43, 0.18);
+        }
+
+        @keys softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .pulse-active {
+            animation: softPulse 1.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-pine">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <header class="relative bg-pine text-cream overflow-hidden min-h-[82vh] flex flex-col justify-between">
+        <canvas id="snowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(224,179,84,0.18)_0%,_transparent_60%)] pointer-events-none z-0"></div>
+        <div class="lights-wire" id="lightsContainer" aria-hidden="true"></div>
+
+        <!-- Top Navigation / Action Bar -->
+        <nav class="relative z-30 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 pb-2 flex items-center justify-between gap-2">
+            <a href="#" class="flex items-center gap-2 font-serif text-lg sm:text-xl font-bold text-gold-light tracking-wide">
+                <span class="text-2xl">🎄</span>
+                <span class="hidden sm:inline">Christmas 2026</span>
+            </a>
+
+            <div class="flex items-center gap-2 flex-wrap justify-end">
+                <button id="toggleMusicBtn" type="button"
+                    class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-pine-dark/80 hover:bg-pine-dark border border-gold/40 text-cream text-xs sm:text-sm font-medium transition shadow-sm cursor-pointer"
+                    title="Toggle Gentle Twinkle Chimes">
+                    <span id="musicIcon">🔔</span>
+                    <span id="musicLabel" class="hidden sm:inline">Chimes: Off</span>
+                </button>
+
+                <button id="snowBoostBtn" type="button"
+                    class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-pine-dark/80 hover:bg-pine-dark border border-gold/40 text-cream text-xs sm:text-sm font-medium transition shadow-sm cursor-pointer"
+                    title="Make it snow more or toggle snow">
+                    <span id="snowIcon">❄️</span>
+                    <span id="snowLabel" class="hidden sm:inline">More Snow</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Main Content -->
+        <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16 text-center flex-1 flex flex-col items-center justify-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cranberry/90 border border-gold/40 text-gold-light text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6 shadow-md">
+                <span>⭐</span> A Special Holiday Page for BRETT <span>⭐</span>
+            </div>
+
+            <h1 id="heroTitle" class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-cream leading-tight drop-shadow-sm mb-5">
+                Merry Christmas, Brett!
+            </h1>
+
+ <p id="heroMessage" class="text-base sm:text-lg md:text-xl text-cream/90 max-w-2xl leading-relaxed mb-10 font-light">
+    Happy Holidays from Mom!
+    <br class="block">
+    Welcome to your holiday digital coupon book—browse your digital gifts below and redeem them whenever you'd like.
+</p>
+
+            <!-- Live Countdown Timer to Dec 25 -->
+            <div id="countdownContainer" class="w-full max-w-xl bg-pine-dark/70 backdrop-blur-sm border border-gold/30 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <p id="countdownHeading" class="text-xs sm:text-sm uppercase tracking-widest text-gold-light font-semibold mb-4">
+                    Countdown to Christmas Morning
+                </p>
+                <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-4">
+                    <div class="bg-pine/80 rounded-xl p-3 sm:p-4 border border-gold/20">
+                        <div id="days" class="font-serif text-2xl sm:text-4xl font-bold text-gold">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-wider text-cream/75 mt-1">Days</div>
+                    </div>
+                    <div class="bg-pine/80 rounded-xl p-3 sm:p-4 border border-gold/20">
+                        <div id="hours" class="font-serif text-2xl sm:text-4xl font-bold text-gold">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-wider text-cream/75 mt-1">Hours</div>
+                    </div>
+                    <div class="bg-pine/80 rounded-xl p-3 sm:p-4 border border-gold/20">
+                        <div id="minutes" class="font-serif text-2xl sm:text-4xl font-bold text-gold">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-wider text-cream/75 mt-1">Mins</div>
+                    </div>
+                    <div class="bg-pine/80 rounded-xl p-3 sm:p-4 border border-gold/20">
+                        <div id="seconds" class="font-serif text-2xl sm:text-4xl font-bold text-gold">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-wider text-cream/75 mt-1">Secs</div>
+                    </div>
+                </div>
+                <div id="christmasDayMessage" class="hidden py-3">
+                    <p class="font-serif text-2xl sm:text-3xl text-gold-light font-bold">
+                        🎅 Merry Christmas Day! 🎁
+                    </p>
+                    <p class="text-sm text-cream/85 mt-1">Hope your morning is full of love and surprises!</p>
+                </div>
+            </div>
+
+            <!-- Quick Scroll Button -->
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+                <a href="#coupons" class="px-5 py-2.5 rounded-full bg-cream/10 hover:bg-cream/20 text-cream font-medium text-sm transition border border-cream/30">
+                    Access your Holiday Coupons Below ↓
+                </a>
+            </div>
+        </div>
+
+        <!-- Decorative Scalloped / Wave Divider -->
+        <div class="relative z-20 w-full leading-none overflow-hidden">
+            <svg class="w-full h-8 sm:h-12 text-cream fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V120H0Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-20">
+
+        <!-- ==================== HOLIDAY COUPONS ==================== -->
+        <section id="coupons" class="scroll-mt-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine mt-1">Holiday Coupons</h2>
+                 <p class="text-pine mt-2 text-sm sm:text-base">
+                    Click any card below to view the details for each coupon. When you're ready to use one, mark it as redeemed and fill out the form in the <strong>Request a Date & Time</strong> section below.
+                </p>
+            </div>
+
+            <div id="couponsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+                <!-- ==================== REDEEM A COUPON ==================== -->
+        <section id="redeem" class="scroll-mt-8 max-w-2xl mx-auto">
+            <div class="text-center mb-6">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine">Request a Date &amp; Time</h2>
+                <p class="text-pine/75 mt-2 text-sm sm:text-base">
+                    Ready to cash one in? Fill out the form below.
+                </p>
+            </div>
+             <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc7C1fF5I6nbXJRftg9MtEhuXEdpIC_uspQHZcnqDsqLb60tA/viewform?embedded=true" width="640" height="1143" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+        </section>
+
+    </main>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-pine text-cream/85 text-center py-8 px-4 mt-12 border-t-4 border-gold/60">
+        <p class="font-serif text-lg text-gold-light">Made by Mom with Love ❤️</p>
+    </footer>
+
+    <!-- ==================== COUPON MODAL ==================== -->
+    <div id="memoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-gold/50 relative transform transition-all">
+            <button id="closeMemoryModal" type="button"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pine/10 hover:bg-pine/20 text-pine flex items-center justify-center font-bold cursor-pointer transition"
+                aria-label="Close coupon">
+                ✕
+            </button>
+            <div id="modalEmoji" class="text-5xl mb-3">✨</div>
+            <h3 id="modalTitle" class="font-serif text-2xl font-bold text-pine mb-3">Coupon Title</h3>
+            <p id="modalNote" class="text-pine/85 leading-relaxed text-sm sm:text-base mb-6">
+                Coupon note goes here.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button id="toggleRedeemedBtn" type="button"
+                    class="flex-1 py-2.5 px-4 rounded-xl bg-pine hover:bg-pine-dark text-cream font-semibold text-sm transition cursor-pointer">
+                    Mark as Redeemed
+                </button>
+                <button id="closeMemoryBtn" type="button"
+                    class="py-2.5 px-4 rounded-xl bg-cranberry hover:bg-cranberry-dark text-cream font-semibold text-sm transition cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== CUSTOMIZE MODAL ==================== -->
+    <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="customizeTitle">
+        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-gold/50 relative">
+            <button id="closeCustomizeModal" type="button"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pine/10 hover:bg-pine/20 text-pine flex items-center justify-center font-bold cursor-pointer transition"
+                aria-label="Close customization">
+                ✕
+            </button>
+            <div class="flex items-center gap-2 mb-1">
+                <span class="text-2xl">✨</span>
+                <h3 id="customizeTitle" class="font-serif text-2xl font-bold text-pine">Customize This Page</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-pine/70 mb-5">
+                Personalize the greeting for your daughter. Your changes will be saved in this browser automatically.
+            </p>
+
+            <form id="customizeForm" class="space-y-4">
+                <div>
+                    <label for="daughterNameInput" class="block text-sm font-semibold text-pine mb-1">
+                        Daughter's Name (or Nickname)
+                    </label>
+                    <input type="text" id="daughterNameInput" placeholder="e.g., Sweetheart, Emma, Maya"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-pine/20 text-pine focus:outline-none focus:ring-2 focus:ring-gold">
+                </div>
+
+                <div>
+                    <label for="welcomeMessageInput" class="block text-sm font-semibold text-pine mb-1">
+                        Personal Welcome Message
+                    </label>
+                    <textarea id="welcomeMessageInput" rows="4" placeholder="Write a warm holiday note..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-pine/20 text-pine focus:outline-none focus:ring-2 focus:ring-gold resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" id="resetCustomizeBtn"
+                        class="px-4 py-2.5 rounded-xl text-sm font-medium text-cranberry hover:bg-cranberry/10 transition cursor-pointer">
+                        Reset Default
+                    </button>
+                    <button type="submit"
+                        class="px-6 py-2.5 rounded-xl bg-pine hover:bg-pine-dark text-cream font-semibold text-sm transition shadow-md cursor-pointer">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ---------- 1. TWINKLING LIGHTS GENERATION ---------- */
+            const lightsContainer = document.getElementById('lightsContainer');
+            const colors = ['bulb-red', 'bulb-gold', 'bulb-green', 'bulb-white'];
+            const renderLights = () => {
+                lightsContainer.innerHTML = '';
+                const bulbCount = Math.max(12, Math.floor(window.innerWidth / 48));
+                for (let i = 0; i < bulbCount; i++) {
+                    const bulb = document.createElement('div');
+                    bulb.className = `bulb ${colors[i % colors.length]}`;
+                    lightsContainer.appendChild(bulb);
+                }
+            };
+            renderLights();
+            window.addEventListener('resize', renderLights);
+
+            /* ---------- 2. FALLING SNOW CANVAS ---------- */
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            let snowflakes = [];
+            let snowMode = 'normal';
+
+            const resizeCanvas = () => {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+            };
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const createSnowflakes = (count) => {
+                snowflakes = [];
+                for (let i = 0; i < count; i++) {
+                    snowflakes.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: Math.random() * 3.2 + 1,
+                        speedY: Math.random() * 1.1 + 0.4,
+                        speedX: Math.random() * 0.6 - 0.3,
+                        opacity: Math.random() * 0.6 + 0.3
+                    });
+                }
+            };
+            createSnowflakes(75);
+
+            const drawSnow = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if (snowMode !== 'off') {
+                    snowflakes.forEach(flake => {
+                        ctx.beginPath();
+                        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                        ctx.fill();
+
+                        const speedMultiplier = snowMode === 'heavy' ? 1.8 : 1;
+                        flake.y += flake.speedY * speedMultiplier;
+                        flake.x += flake.speedX * speedMultiplier;
+
+                        if (flake.y > canvas.height) {
+                            flake.y = -5;
+                            flake.x = Math.random() * canvas.width;
+                        }
+                        if (flake.x > canvas.width) flake.x = 0;
+                        if (flake.x < 0) flake.x = canvas.width;
+                    });
+                }
+                requestAnimationFrame(drawSnow);
+            };
+            drawSnow();
+
+            const snowBoostBtn = document.getElementById('snowBoostBtn');
+            const snowLabel = document.getElementById('snowLabel');
+            snowBoostBtn.addEventListener('click', () => {
+                if (snowMode === 'normal') {
+                    snowMode = 'heavy';
+                    createSnowflakes(165);
+                    snowLabel.textContent = 'Snow: Heavy';
+                } else if (snowMode === 'heavy') {
+                    snowMode = 'off';
+                    snowLabel.textContent = 'Snow: Off';
+                } else {
+                    snowMode = 'normal';
+                    createSnowflakes(75);
+                    snowLabel.textContent = 'More Snow';
+                }
+            });
+
+            /* ---------- 3. LIVE CHRISTMAS COUNTDOWN ---------- */
+            const updateCountdown = () => {
+                const now = new Date();
+                const currentYear = now.getFullYear();
+                const christmas = new Date(currentYear, 11, 25, 0, 0, 0);
+
+                const countdownGrid = document.getElementById('countdownGrid');
+                const christmasDayMessage = document.getElementById('christmasDayMessage');
+                const countdownHeading = document.getElementById('countdownHeading');
+
+                if (now.getMonth() === 11 && now.getDate() === 25) {
+                    countdownGrid.classList.add('hidden');
+                    countdownHeading.classList.add('hidden');
+                    christmasDayMessage.classList.remove('hidden');
+                    return;
+                }
+
+                countdownGrid.classList.remove('hidden');
+                countdownHeading.classList.remove('hidden');
+                christmasDayMessage.classList.add('hidden');
+
+                let target = christmas;
+                if (now > christmas) {
+                    target = new Date(currentYear + 1, 11, 25, 0, 0, 0);
+                }
+
+                const diff = target - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            };
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            /* ---------- 4. SOFT TWINKLE CHIMES (WEB AUDIO API) ---------- */
+            const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicLabel = document.getElementById('musicLabel');
+            let audioCtx = null;
+            let chimeInterval = null;
+            let isChimeOn = false;
+
+            const playBellNote = (freq, duration = 1.2) => {
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            };
+            
+            // We Wish You a Merry Christmas (opening phrase)
+            const melody = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25, 698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 659.25, 659.25, 659.25, 587.33, 587.33, 659.25, 587.33, 783.99, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25, 698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 659.25, 659.25, 783.99, 783.99, 698.46, 587.33, 523.25];
+            let noteIdx = 0;
+
+            toggleMusicBtn.addEventListener('click', () => {
+                if (!isChimeOn) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (!audioCtx) audioCtx = new AudioContext();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                    isChimeOn = true;
+                    musicLabel.textContent = 'Chimes: On';
+                    musicIcon.classList.add('pulse-active');
+
+                    playBellNote(melody[noteIdx % melody.length]);
+                    noteIdx++;
+                    chimeInterval = setInterval(() => {
+                        playBellNote(melody[noteIdx % melody.length]);
+                        noteIdx++;
+                    }, 950);
+                } else {
+                    isChimeOn = false;
+                    musicLabel.textContent = 'Chimes: Off';
+                    musicIcon.classList.remove('pulse-active');
+                    clearInterval(chimeInterval);
+                }
+            });
+
+            /* ---------- 5. HOLIDAY COUPONS & MODAL ---------- */
+            const couponsData = [
+                {
+                    emoji: '🧹',
+                    bannerClass: 'from-cranberry to-cranberry-dark text-cream',
+                    badgeClass: 'bg-black/20',
+                    title: 'One Pair of New Socks',
+                    summary: 'A pair of socks of your choosing',
+                    note: 'New socks!'
+                },
+
+                {
+                    emoji: '',
+                    bannerClass: 'from-gold to-[#c49234] text-pine-dark',
+                    badgeClass: 'bg-white/30 font-medium',
+                    title: 'An Outing of Your Choice',
+                    summary: "Pick a place and I'll go",
+                    note: "Choose an Outing"
+                },
+                {
+                    emoji: '',
+                    bannerClass: 'from-gold to-[#c49234] text-pine-dark',
+                    badgeClass: 'bg-white/30 font-medium',
+                    title: 'An Outing of Your Choice',
+                    summary: "Pick a place and I'll go",
+                    note: "Choose an Outing"
+                },
+                {
+                    emoji: '',
+                    bannerClass: 'from-[#2d5a47] to-pine text-cream',
+                    badgeClass: 'bg-black/20',
+                    title: 'One Way to or from Denver',
+                    summary: 'A ride to or from Denver.',
+                    note: 'One trip w/ no attitude from Mom.'
+                },
+                {
+                    emoji: '',
+                    bannerClass: 'from-[#2d5a47] to-pine text-cream',
+                    badgeClass: 'bg-black/20',
+                    title: 'One Way to or from Fort Collins',
+                    summary: 'A ride to or from Fort Collins.',
+                    note: 'One trip w/ no attitude from Mom.'
+                },
+                {
+                    emoji: '',
+                    bannerClass: 'from-[#2d5a47] to-pine text-cream',
+                    badgeClass: 'bg-black/20',
+                    title: 'One Way to or from Denver',
+                    summary: 'A ride to or from Denver.',
+                    note: 'One trip w/ no attitude from Mom.'
+                },
+            ];
+
+            let redeemed = JSON.parse(localStorage.getItem('xmas_coupons_redeemed') || '{}');
+            let activeCouponIndex = null;
+            let lastFocusedCard = null;
+
+            const couponsGrid = document.getElementById('couponsGrid');
+            const renderCoupons = () => {
+                couponsGrid.innerHTML = couponsData.map((coupon, idx) => {
+                    const isRedeemed = Boolean(redeemed[idx]);
+                    return `
+                        <button type="button" data-memory="${idx}"
+                            class="memory-card text-left rounded-3xl overflow-hidden bg-white border border-gold/25 shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold ${isRedeemed ? 'opacity-75' : ''}">
+                            <div class="h-44 bg-gradient-to-br ${coupon.bannerClass} flex flex-col items-center justify-center p-6 relative overflow-hidden">
+                                <span class="text-6xl drop-shadow-md">${coupon.emoji}</span>
+                                <div class="absolute bottom-3 right-3 text-xs ${coupon.badgeClass} backdrop-blur-sm px-2.5 py-1 rounded-full">
+                                    ${isRedeemed ? '✓ Redeemed' : 'Click to redeem'}
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-serif text-xl font-bold text-pine">${coupon.title}</h3>
+                                <p class="text-sm text-pine/70 mt-1">${coupon.summary}</p>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                couponsGrid.querySelectorAll('.memory-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        activeCouponIndex = Number(card.dataset.memory);
+                        lastFocusedCard = card;
+                        const data = couponsData[activeCouponIndex];
+                        if (!data) return;
+                        modalEmoji.textContent = data.emoji;
+                        modalTitle.textContent = data.title;
+                        modalNote.textContent = data.note;
+                        syncRedeemedButton();
+                        memoryModal.classList.remove('hidden');
+                        memoryModal.classList.add('flex');
+                    });
+                });
+            };
+
+            const memoryModal = document.getElementById('memoryModal');
+            const modalEmoji = document.getElementById('modalEmoji');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalNote = document.getElementById('modalNote');
+            const toggleRedeemedBtn = document.getElementById('toggleRedeemedBtn');
+
+            const syncRedeemedButton = () => {
+                const isRedeemed = Boolean(redeemed[activeCouponIndex]);
+                toggleRedeemedBtn.textContent = isRedeemed ? '✓ Redeemed (Undo)' : 'Mark as Redeemed';
+            };
+
+            toggleRedeemedBtn.addEventListener('click', () => {
+                if (activeCouponIndex === null) return;
+                redeemed[activeCouponIndex] = !redeemed[activeCouponIndex];
+                localStorage.setItem('xmas_coupons_redeemed', JSON.stringify(redeemed));
+                syncRedeemedButton();
+                renderCoupons();
+            });
+
+            const closeMemory = () => {
+                memoryModal.classList.add('hidden');
+                memoryModal.classList.remove('flex');
+                if (lastFocusedCard) lastFocusedCard.focus();
+            };
+            document.getElementById('closeMemoryModal').addEventListener('click', closeMemory);
+            document.getElementById('closeMemoryBtn').addEventListener('click', closeMemory);
+            memoryModal.addEventListener('click', (e) => {
+                if (e.target === memoryModal) closeMemory();
+            });
+
+            renderCoupons();
+
+            /* ---------- 6. CUSTOMIZE MODAL (localStorage) ---------- */
+            const defaultProfile = {
+                name: 'Brett',
+                message: "Happy Holidays from Mom! Welcome to your holiday coupon book—browse your digital gifts below and redeem them whenever you'd like."
+            };
+
+            const loadProfile = () => {
+                const saved = JSON.parse(localStorage.getItem('xmas_profile')) || defaultProfile;
+                document.getElementById('heroTitle').textContent = `Merry Christmas, ${saved.name}!`;
+                document.getElementById('heroMessage').textContent = saved.message;
+                document.getElementById('daughterNameInput').value = saved.name;
+                document.getElementById('welcomeMessageInput').value = saved.message;
+            };
+            loadProfile();
+
+            const customizeModal = document.getElementById('customizeModal');
+            const openCustomize = () => {
+                customizeModal.classList.remove('hidden');
+                customizeModal.classList.add('flex');
+            };
+            const closeCustomize = () => {
+                customizeModal.classList.add('hidden');
+                customizeModal.classList.remove('flex');
+            };
+
+            document.getElementById('openCustomizeBtn').addEventListener('click', openCustomize);
+            document.getElementById('closeCustomizeModal').addEventListener('click', closeCustomize);
+            customizeModal.addEventListener('click', (e) => {
+                if (e.target === customizeModal) closeCustomize();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!memoryModal.classList.contains('hidden')) closeMemory();
+                    if (!customizeModal.classList.contains('hidden')) closeCustomize();
+                }
+            });
+
+            document.getElementById('customizeForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('daughterNameInput').value.trim() || defaultProfile.name;
+                const message = document.getElementById('welcomeMessageInput').value.trim() || defaultProfile.message;
+                localStorage.setItem('xmas_profile', JSON.stringify({ name, message }));
+                loadProfile();
+                closeCustomize();
+            });
+
+            document.getElementById('resetCustomizeBtn').addEventListener('click', () => {
+                localStorage.removeItem('xmas_profile');
+                loadProfile();
+            });
+        });
+    </script>
+</body>
+</html>
