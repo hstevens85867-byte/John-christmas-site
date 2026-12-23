@@ -178,8 +178,7 @@
             </div>
 
             <h1 id="heroTitle" class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-cream leading-tight drop-shadow-sm mb-5">
-                Merry Christmas, John 
-            </h1>
+                Merry Christmas, John </h1>
 
  <p id="heroMessage" class="text-base sm:text-lg md:text-xl text-cream/90 max-w-2xl leading-relaxed mb-10 font-light">
     Happy Holidays from Holly
@@ -212,7 +211,7 @@
                 </div>
                 <div id="christmasDayMessage" class="hidden py-3">
                     <p class="font-serif text-2xl sm:text-3xl text-gold-light font-bold">
-                        🎅 Merry Christmas Day! 🎁
+                        🎅 Merry Christmas Day 🎁
                     </p>
                     <p class="text-sm text-cream/85 mt-1">Hope your morning is full of love and surprises!</p>
                 </div>
@@ -650,7 +649,7 @@
 
             const loadProfile = () => {
                 const saved = JSON.parse(localStorage.getItem('xmas_profile')) || defaultProfile;
-                document.getElementById('heroTitle').textContent = `Merry Christmas, ${saved.name}!`;
+                document.getElementById('heroTitle').textContent = `Merry Christmas, ${saved.name}`;
                 document.getElementById('heroMessage').textContent = saved.message;
                 document.getElementById('daughterNameInput').value = saved.name;
                 document.getElementById('welcomeMessageInput').value = saved.message;
